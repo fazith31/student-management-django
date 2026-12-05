@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    {% load static %}
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>{% block title %}Student Management System{% endblock %}</title>
+    <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🎓</text></svg>">
+    <link rel="stylesheet" href="{% static 'css/style.css' %}?app=studenthub&v={{ css_version }}">
+    <script>
+        (function () {
+            const hadController = Boolean(navigator.serviceWorker && navigator.serviceWorker.controller);
+            const tasks = [];
+            if ('serviceWorker' in navigator) {
+                tasks.push(
+                    navigator.serviceWorker.getRegistrations().then(function (regs) {
+                        return Promise.all(regs.map(function (reg) { return reg.unregister(); }));
+                    })
+                );
+            }
+            if ('caches' in window) {
+                tasks.push(
+                    caches.keys().then(function (keys) {
+                        return Promise.all(keys.map(function (key) { return caches.delete(key); }));
+                    })
+                );
+            }
+            if (hadController && tasks.length && !sessionStorage.getItem('studenthub_sw_cleared')) {
+                Promise.all(tasks).then(function () {
+                    sessionStorage.setItem('studenthub_sw_cleared', '1');
+                    window.location.reload();
+                });
+            }
+        })();
+    </script>
+</head>
+<body>
+
+<nav class="navbar">
+    <div class="nav-container">
+        <div class="logo">🎓 StudentHub</div>
+        <div class="nav-title">Student Management System</div>
+    </div>
+</nav>
+
+{% block content %}{% endblock %}
+{% block extra_scripts %}{% endblock %}
+
+</body>
+</html>
+
