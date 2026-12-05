@@ -19,3 +19,6 @@ A web application built with Python and Django to manage student profiles and at
 3. Create and activate a virtual environment: `python -m venv venv` then `venv\Scripts\activate`
 4. Install dependencies: `pip install -r requirements.txt`
 5. Run migrations and start the server: `python manage.py migrate` then `python manage.py runserver`
+
+## Screenshots
+![Student Management Dashboard](screenshots/dashboard.png)
