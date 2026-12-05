@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    {% load static %}
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Edit Student — StudentHub</title>
+    <link rel="stylesheet" href="{% static 'css/style.css' %}">
+</head>
+<body>
+
+<nav class="navbar">
+    <div class="nav-container">
+        <div class="logo">🎓 StudentHub</div>
+        <div class="nav-title">Student Management System</div>
+    </div>
+</nav>
+
+<div class="form-page">
+    <div class="form-card">
+
+        <div class="form-card-header">
+            <div class="form-icon">✏️</div>
+            <h1>Edit Student</h1>
+            <p>Update the information for <strong>{{ student.name }}</strong>.</p>
+        </div>
+
+        <form method="POST">
+            {% csrf_token %}
+
+            <div class="form-group">
+                <label for="name">Full Name</label>
+                <input type="text" id="name" name="name" value="{{ student.name }}" required>
+            </div>
+
+            <div class="form-group">
+                <label for="age">Age</label>
+                <input type="number" id="age" name="age" value="{{ student.age }}" min="1" max="100" required>
+            </div>
+
+            <div class="form-group">
+                <label for="attendance">Attendance (%)</label>
+                <input type="number" id="attendance" name="attendance" value="{{ student.attendance }}" min="0" max="100">
+            </div>
+
+            <div class="form-actions">
+                <a href="/" class="btn btn-secondary">← Cancel</a>
+                <button type="submit" class="btn">Update Student</button>
+            </div>
+        </form>
+
+    </div>
+</div>
+
+</body>
+</html>
