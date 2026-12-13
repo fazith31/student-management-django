@@ -2,6 +2,9 @@
 
 A web application built with Python and Django to manage student profiles and attendance records with full CRUD (Create, Read, Update, Delete) functionality.
 
+## Live Demo
+- **Hosted on Vercel:** https://student-management-django-six.vercel.app
+
 ## Features
 - **Student Directory:** View all enrolled students and their individual detail pages.
 - **Add & Edit Records:** Create new student entries and update existing details or attendance status.
